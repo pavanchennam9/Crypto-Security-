@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRYPTO SECURITY — Educational Cryptography Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════ LOGIN PAGE ═══════════════════════ -->
+  <div id="loginPage" class="page active">
+    <div class="login-bg">
+      <div class="hex-grid" id="hexGrid"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="logo-icon">🔐</div>
+          <h1 class="logo-title">CRYPTO<span>SECURITY</span></h1>
+          <p class="logo-sub">Educational Cryptography Platform</p>
+        </div>
+        <div class="login-form">
+          <div class="input-group">
+            <label>USERNAME</label>
+            <input type="text" id="loginUser" placeholder="Enter username" autocomplete="off"/>
+            <span class="input-icon">👤</span>
+          </div>
+          <div class="input-group">
+            <label>PASSWORD</label>
+            <input type="password" id="loginPass" placeholder="Enter password"/>
+            <span class="input-icon">🔑</span>
+          </div>
+          <p class="login-hint">Default: admin / 1234</p>
+          <p id="loginError" class="login-error"></p>
+          <button class="btn-primary" onclick="handleLogin()">ACCESS SYSTEM</button>
+        </div>
+        <div class="login-footer">
+          <span class="badge">🛡️ SECURE</span>
+          <span class="badge">📚 EDUCATIONAL</span>
+          <span class="badge">⚡ INTERACTIVE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ DASHBOARD ═══════════════════════ -->
+  <div id="dashboardPage" class="page">
+    <nav class="navbar">
+      <div class="nav-logo">🔐 CRYPTO<span>SECURITY</span></div>
+      <div class="nav-links">
+        <a href="#" onclick="showPage('dashboardPage')" class="nav-link active">🏠 Dashboard</a>
+        <a href="#" onclick="showPage('operationPage')" class="nav-link">⚙️ Operations</a>
+        <a href="#" onclick="handleLogout()" class="nav-link">🚪 Logout</a>
+      </div>
+    </nav>
+    <div class="dashboard-content">
+      <div class="dash-header">
+        <h2 class="dash-title">CRYPTOGRAPHY <span>LEARNING HUB</span></h2>
+        <p class="dash-subtitle">Explore and simulate classical & modern cryptographic algorithms</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-item"><span class="stat-num">6</span><span class="stat-label">Algorithms</span></div>
+        <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">Operations</span></div>
+        <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Categories</span></div>
+        <div class="stat-item"><span class="stat-num">∞</span><span class="stat-label">Educational</span></div>
+      </div>
+      <div class="category-grid">
+        <!-- Symmetric Card -->
+        <div class="category-card" onclick="selectCategory('symmetric')">
+          <div class="card-glow sym-glow"></div>
+          <div class="card-icon">🔒</div>
+          <h3>SYMMETRIC CRYPTOGRAPHY</h3>
+          <p>Same key for encryption and decryption. Fast and efficient for large data.</p>
+          <div class="algo-tags">
+            <span class="tag">AES</span>
+            <span class="tag">DES</span>
+            <span class="tag">Blowfish</span>
+            <span class="tag">SHA-1</span>
+            <span class="tag">JCA</span>
+          </div>
+          <button class="btn-card">EXPLORE →</button>
+        </div>
+        <!-- Asymmetric Card -->
+        <div class="category-card" onclick="selectCategory('asymmetric')">
+          <div class="card-glow asym-glow"></div>
+          <div class="card-icon">🔑</div>
+          <h3>ASYMMETRIC CRYPTOGRAPHY</h3>
+          <p>Public/private key pairs. Secure key exchange without prior shared secret.</p>
+          <div class="algo-tags">
+            <span class="tag">RSA</span>
+            <span class="tag">Diffie-Hellman</span>
+          </div>
+          <button class="btn-card">EXPLORE →</button>
+        </div>
+      </div>
+      <!-- Feature Cards -->
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feat-icon">📊</div>
+          <h4>Security Analysis</h4>
+          <p>Visual strength meter with vulnerability notes</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">📖</div>
+          <h4>Algorithm Info</h4>
+          <p>Detailed modal with working principles</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">⚡</div>
+          <h4>Real-time Simulation</h4>
+          <p>Instant encryption & decryption results</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🔄</div>
+          <h4>Key Exchange</h4>
+          <p>Diffie-Hellman shared secret demo</p>
+        </div>
+      </div>
+      <!-- Future Enhancements -->
+      <div class="future-section">
+        <h3>🔮 FUTURE ENHANCEMENTS</h3>
+        <div class="future-grid">
+          <div class="future-item">🌐 Web Crypto API Integration</div>
+          <div class="future-item">🔢 SHA-256 & ECC Support</div>
+          <div class="future-item">👥 User Registration System</div>
+          <div class="future-item">📁 File Encryption</div>
+          <div class="future-item">🖥️ Backend Support</div>
+          <div class="future-item">📱 Mobile App Version</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ OPERATION PAGE ═══════════════════════ -->
+  <div id="operationPage" class="page">
+    <nav class="navbar">
+      <div class="nav-logo">🔐 CRYPTO<span>SECURITY</span></div>
+      <div class="nav-links">
+        <a href="#" onclick="showPage('dashboardPage')" class="nav-link">🏠 Dashboard</a>
+        <a href="#" onclick="showPage('operationPage')" class="nav-link active">⚙️ Operations</a>
+        <a href="#" onclick="handleLogout()" class="nav-link">🚪 Logout</a>
+      </div>
+    </nav>
+    <div class="operation-content">
+      <!-- Control Panel -->
+      <div class="control-panel">
+        <div class="ctrl-group">
+          <label>CATEGORY</label>
+          <select id="ctrlCategory" onchange="updateAlgorithms()">
+            <option value="symmetric">Symmetric</option>
+            <option value="asymmetric">Asymmetric</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>ALGORITHM</label>
+          <select id="ctrlAlgorithm" onchange="updateOperations()">
+            <option value="aes">AES</option>
+            <option value="des">DES</option>
+            <option value="blowfish">Blowfish</option>
+            <option value="sha1">SHA-1</option>
+            <option value="jca">JCA</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label>OPERATION</label>
+          <select id="ctrlOperation" onchange="updateUI()">
+            <option value="encrypt">Encrypt</option>
+            <option value="decrypt">Decrypt</option>
+            <option value="hash">Hash</option>
+          </select>
+        </div>
+        <button class="btn-info" onclick="showAlgoInfo()">ℹ️ Algorithm Info</button>
+      </div>
+
+      <!-- 2-Column Operation Layout -->
+      <div class="op-grid" id="opGrid">
+        <!-- LEFT COLUMN -->
+        <div class="op-left">
+          <h3 class="col-title">INPUT <span>PARAMETERS</span></h3>
+          <!-- Standard Input -->
+          <div id="standardInput">
+            <div class="field-group">
+              <label id="inputLabel">PLAINTEXT</label>
+              <textarea id="inputText" rows="5" placeholder="Enter text here..."></textarea>
+            </div>
+            <div class="field-group" id="keyField">
+              <label>KEY / SECRET</label>
+              <input type="text" id="keyInput" placeholder="Enter key..."/>
+              <div class="key-strength" id="keyStrengthBar">
+                <div class="ks-fill" id="ksFill"></div>
+              </div>
+              <small id="keyStrengthLabel">Key Strength: —</small>
+            </div>
+          </div>
+          <!-- DH Input -->
+          <div id="dhInput" style="display:none;">
+            <div class="dh-grid">
+              <div class="field-group">
+                <label>PUBLIC BASE (g)</label>
+                <input type="number" id="dhG" value="5" min="2"/>
+              </div>
+              <div class="field-group">
+                <label>PRIME MODULUS (p)</label>
+                <input type="number" id="dhP" value="23" min="5"/>
+              </div>
+              <div class="field-group">
+                <label>PRIVATE KEY (a)</label>
+                <input type="number" id="dhA" value="6" min="1"/>
+              </div>
+              <div class="field-group">
+                <label>PRIVATE KEY (b)</label>
+                <input type="number" id="dhB" value="15" min="1"/>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" id="executeBtn" onclick="executeOperation()">⚡ EXECUTE</button>
+            <button class="btn-secondary" onclick="clearAll()">🗑️ CLEAR</button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="op-right">
+          <h3 class="col-title">OUTPUT <span>& ANALYSIS</span></h3>
+          <div class="output-box">
+            <div class="output-header">
+              <span id="outputLabel">RESULT</span>
+              <button class="btn-copy" onclick="copyOutput()" title="Copy to clipboard">📋 COPY</button>
+            </div>
+            <textarea id="outputText" rows="5" readonly placeholder="Output will appear here..."></textarea>
+          </div>
+          <div class="output-meta" id="outputMeta" style="display:none;">
+            <div class="meta-row"><span class="meta-key">Algorithm:</span><span class="meta-val" id="metaAlgo">—</span></div>
+            <div class="meta-row"><span class="meta-key">Operation:</span><span class="meta-val" id="metaOp">—</span></div>
+            <div class="meta-row"><span class="meta-key">Key Used:</span><span class="meta-val" id="metaKey">—</span></div>
+          </div>
+          <!-- Security Meter -->
+          <div class="security-meter">
+            <div class="sm-header">
+              <span>SECURITY ANALYSIS</span>
+              <span id="secPercent" class="sec-percent">0%</span>
+            </div>
+            <div class="sm-bar-bg">
+              <div class="sm-bar-fill" id="smFill"></div>
+            </div>
+            <div class="sm-annotations" id="smAnnotations">
+              <div class="anno-item">
+                <span class="anno-icon">💪</span>
+                <div>
+                  <strong>Key Strength</strong>
+                  <p id="annoStrength">Run an operation to see analysis</p>
+                </div>
+              </div>
+              <div class="anno-item">
+                <span class="anno-icon">⚠️</span>
+                <div>
+                  <strong>Vulnerabilities</strong>
+                  <p id="annoVuln">—</p>
+                </div>
+              </div>
+              <div class="anno-item">
+                <span class="anno-icon">✅</span>
+                <div>
+                  <strong>Recommended Usage</strong>
+                  <p id="annoUsage">—</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ MODAL ═══════════════════════ -->
+  <div id="algoModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAlgoInfo()">✕</button>
+      <div class="modal-header">
+        <div class="modal-icon" id="modalIcon">🔐</div>
+        <h2 id="modalTitle">Algorithm Name</h2>
+        <p id="modalSubtitle" class="modal-sub">Type · Category</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="modal-stat"><span class="ms-label">KEY LENGTH</span><span class="ms-val" id="modalKey">—</span></div>
+          <div class="modal-stat"><span class="ms-label">ROUNDS</span><span class="ms-val" id="modalRounds">—</span></div>
+          <div class="modal-stat"><span class="ms-label">BLOCK SIZE</span><span class="ms-val" id="modalBlock">—</span></div>
+          <div class="modal-stat"><span class="ms-label">SECURITY</span><span class="ms-val" id="modalSec">—</span></div>
+        </div>
+        <div class="modal-section">
+          <h4>⚙️ Working Principle</h4>
+          <p id="modalPrinciple">—</p>
+        </div>
+        <div class="modal-section">
+          <h4>📌 Use Cases</h4>
+          <p id="modalUsecases">—</p>
+        </div>
+        <div class="modal-section">
+          <h4>⚠️ Limitations</h4>
+          <p id="modalLimitations">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
